@@ -34,7 +34,7 @@ impl<T: PartialEq + Copy> Matrix<T> {
         Point::new(i as isize, j as isize)
     }
 
-    pub fn iter(&self) -> MatrixIterator<T> {
+    pub fn iter(&self) -> MatrixIterator<'_, T> {
         MatrixIterator {
             matrix: self,
             position: Point::origin(),
@@ -42,7 +42,7 @@ impl<T: PartialEq + Copy> Matrix<T> {
         }
     }
 
-    pub fn iter_within(&self, center: Point, distance: usize) -> MatrixIterator<T> {
+    pub fn iter_within(&self, center: Point, distance: usize) -> MatrixIterator<'_, T> {
         let iter = center
             .iter_within(distance)
             .filter(move |&p| self.in_bounds(p));
@@ -108,7 +108,7 @@ impl<T: PartialEq + Copy> Matrix<T> {
         })
     }
 
-    pub fn moves(&self, from: Point, direction: Point, wraps: bool) -> MatrixIterator<T> {
+    pub fn moves(&self, from: Point, direction: Point, wraps: bool) -> MatrixIterator<'_, T> {
         MatrixIterator {
             matrix: self,
             position: from,
