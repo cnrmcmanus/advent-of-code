@@ -5,4 +5,5 @@ edition = "2021"
 
 [dependencies]
 itertools = "0.13"
+sscanf = "0.5.0"
 utils = { path = "../../utils/rust" }
